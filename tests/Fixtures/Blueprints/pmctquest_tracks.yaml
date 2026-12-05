@@ -1,0 +1,53 @@
+key: pmctquest.tracks
+capabilities:
+  preset: locked
+  can_edit_content: true
+sections:
+  - key: overview
+    heading: Quest Tracks Overview
+    articles:
+      - key: summary
+        layout: hero
+        slots:
+          main:
+            - type: text
+              key: intro
+              defaults:
+                title: Mission Tracks
+                content: Structured preparation tracks for every cohort.
+                format: plain
+          actions:
+            - type: cta
+              key: apply
+              defaults:
+                label: Apply Now
+                url: https://pmctquest.com/apply
+                target: _blank
+  - key: tracks
+    heading: Tracks
+    repeatable_article:
+      min: 2
+      max: 5
+      template:
+        layout: card
+        slots:
+          main:
+            - type: text
+              key: title
+              defaults:
+                content: Track overview
+                format: plain
+            - type: list
+              key: milestones
+              defaults:
+                variant: numbered
+                items:
+                  - label: Foundation Phase
+                    children:
+                      - label: Diagnostic Baseline
+          aside:
+            - type: resource_badge
+              key: level
+              defaults:
+                code: CORE
+                tier: intermediate

@@ -1,0 +1,101 @@
+{
+    "key": "kjkce.department",
+    "capabilities": {
+        "preset": "locked",
+        "can_edit_content": true
+    },
+    "sections": [
+        {
+            "key": "overview",
+            "variant": "institutional",
+            "heading": "Department Overview",
+            "articles": [
+                {
+                    "key": "welcome",
+                    "layout": "editorial",
+                    "blocks": [
+                        {
+                            "type": "text",
+                            "key": "dean_note",
+                            "slot": "default",
+                            "defaults": {
+                                "title": "From the Department",
+                                "content": "Foundational engineering curriculum.",
+                                "format": "markdown"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "academics",
+            "heading": "Academic Programs",
+            "articles": [
+                {
+                    "key": "curriculum",
+                    "layout": "two_column",
+                    "slots": {
+                        "main": [
+                            {
+                                "type": "list",
+                                "key": "programs",
+                                "defaults": {
+                                    "title": "Degree Tracks",
+                                    "variant": "cards",
+                                    "items": [
+                                        {
+                                            "label": "Undergraduate",
+                                            "body": "Four-year accredited program.",
+                                            "children": [
+                                                {
+                                                    "label": "Honors Research",
+                                                    "url": "/academics/honors"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        ],
+                        "media": [
+                            {
+                                "type": "image",
+                                "key": "lab_photo",
+                                "defaults": {
+                                    "media_ref": null,
+                                    "alt_text": "Engineering laboratory",
+                                    "focal_x": 52.5,
+                                    "focal_y": 38.0,
+                                    "lightbox": true
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "key": "highlights",
+            "heading": "Student Highlights",
+            "repeatable_article": {
+                "min": 0,
+                "max": 6,
+                "template": {
+                    "layout": "card",
+                    "blocks": [
+                        {
+                            "type": "text",
+                            "key": "story",
+                            "slot": "default",
+                            "defaults": {
+                                "content": "Share a student achievement.",
+                                "format": "plain"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}
