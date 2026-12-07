@@ -4,7 +4,9 @@ Breaking and notable changes per release, following [Keep a Changelog](https://k
 
 ## [Unreleased]
 
-- Added `MediaRequirementsData` and `ContentMediaResolver::requirements(?string $preset = null): ?MediaRequirementsData` (implemented by `StudeoImagesMediaResolver` via `StudeoImagesPresetRequirements` and returning `null` in `NullContentMediaResolver`).
+## [0.2.0]
+
+- Added `MediaRequirementsData` and `ContentMediaResolver::requirements(?string $preset = null): ?MediaRequirementsData` (breaking contract addition for custom `ContentMediaResolver` implementations; implemented by `StudeoImagesMediaResolver` via `StudeoImagesPresetRequirements` and returning `null` in `NullContentMediaResolver`).
 
 ## [0.1.0]
 
