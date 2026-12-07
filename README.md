@@ -44,7 +44,7 @@ The PHP model names are concise because the `Studeo\Content` namespace supplies 
 Install the package with Composer and run the interactive or flag-driven setup command:
 
 ```bash
-composer require studeo/content:^0.1
+composer require studeo/content
 php artisan content:install --frontend=livewire
 ```
 
@@ -70,7 +70,7 @@ To guarantee routes stay disabled regardless of configuration (for example in ho
 
 ## Status
 
-Published for the maintainer's own use and offered as-is under the MIT license. The version line is `0.x`: a minor release may break, so pin `^0.1`. Issues and pull requests may go unanswered; forks are welcome. Security reports go through the private reporting route in [SECURITY.md](SECURITY.md).
+Published for the maintainer's own use and offered as-is under the MIT license. The version line is `0.x`: a minor release may break, so pin a minor constraint in `composer.json`. Issues and pull requests may go unanswered; forks are welcome. Security reports go through the private reporting route in [SECURITY.md](SECURITY.md).
 
 ## License
 
