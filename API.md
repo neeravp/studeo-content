@@ -88,7 +88,7 @@ Table prefix and per-table overrides resolve through `Support\Tables`.
 
 ## Contracts and extension points
 
-- `ContentMediaResolver` — resolves opaque `media_ref` and optional `media_preset` into `ResolvedMediaData` and handles reference-checked post-commit asset deletion (bound via `bindIf` to `StudeoImagesMediaResolver` backed by `studeo/images`).
+- `ContentMediaResolver` — resolves opaque `media_ref` and optional `media_preset` into `ResolvedMediaData`, reports per-preset upload requirements (`requirements(?string $preset = null): ?MediaRequirementsData`), and handles reference-checked post-commit asset deletion (bound via `bindIf` to `StudeoImagesMediaResolver` backed by `studeo/images`).
 - `ContentTextRenderer` — renders `TextBlock` formats (`plain`, `markdown`, `html`) into safe output.
 - `ContentSanitizer` — filters authored `html` fragments against a strict tag, attribute, and URI-scheme allowlist.
 - `BlockTypeDefinition` and `BlockTypeRegistry` — registers core and consumer-supplied typed block definitions without altering `content_blocks` or core typed tables.
@@ -127,7 +127,7 @@ Table prefix and per-table overrides resolve through `Support\Tables`.
 ### Input and output DTOs (`Studeo\Content\Data\`)
 
 - Inputs (`InputData`): `CreateDocumentInput`, `StartDraftInput`, `PromoteDraftInput`, `DiscardDraftInput`, `SyncDocumentBlueprintInput`, `CreateSectionInput`, `UpdateSectionInput`, `ReorderSectionsInput`, `CreateArticleInput`, `StampRepeatableArticleInput`, `UpdateArticleInput`, `ReorderArticlesInput`, `CreateBlockInput`, `UpdateBlockInput`, `ReorderBlocksInput`, `CreateListItemInput`, `UpdateListItemInput`, `ReorderListItemsInput`, `UploadContentMediaInput`.
-- Outputs (`OutputData`): `DocumentData`, `SectionData`, `ArticleData`, `BlockData`, `TextBlockData`, `ListBlockData`, `ListItemData`, `ImageBlockData`, `CtaBlockData`, `EmbedBlockData`, `ResolvedMediaData`, `StoredMediaData`, `ContentCapabilitiesData`, `BlueprintSyncResultData`.
+- Outputs (`OutputData`): `DocumentData`, `SectionData`, `ArticleData`, `BlockData`, `TextBlockData`, `ListBlockData`, `ListItemData`, `ImageBlockData`, `CtaBlockData`, `EmbedBlockData`, `ResolvedMediaData`, `StoredMediaData`, `MediaRequirementsData`, `ContentCapabilitiesData`, `BlueprintSyncResultData`.
 
 ### Validation rules (`Studeo\Content\Rules\`)
 

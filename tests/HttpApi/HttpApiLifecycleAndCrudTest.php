@@ -8,6 +8,7 @@ use Studeo\Content\Contracts\ContentActorResolver;
 use Studeo\Content\Contracts\ContentAuthorizationContext;
 use Studeo\Content\Contracts\ContentAuthorizer;
 use Studeo\Content\Contracts\ContentMediaResolver;
+use Studeo\Content\Data\MediaRequirementsData;
 use Studeo\Content\Data\ResolvedMediaData;
 use Studeo\Content\Data\StoredMediaData;
 use Studeo\Content\DocumentBlueprint;
@@ -401,6 +402,11 @@ it('supports blueprint sync, repeatable article stamping, media uploads, and Act
         }
 
         public function delete(string $mediaRef, ?string $preset = null): void {}
+
+        public function requirements(?string $preset = null): ?MediaRequirementsData
+        {
+            return null;
+        }
     });
 
     $this->post('/api/content/media', [

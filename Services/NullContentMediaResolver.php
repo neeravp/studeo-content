@@ -6,6 +6,7 @@ namespace Studeo\Content\Services;
 
 use SplFileInfo;
 use Studeo\Content\Contracts\ContentMediaResolver;
+use Studeo\Content\Data\MediaRequirementsData;
 use Studeo\Content\Data\ResolvedMediaData;
 use Studeo\Content\Data\StoredMediaData;
 use Studeo\Content\Exceptions\ContentMediaException;
@@ -28,4 +29,9 @@ final class NullContentMediaResolver implements ContentMediaResolver
     }
 
     public function delete(string $mediaRef, ?string $preset = null): void {}
+
+    public function requirements(?string $preset = null): ?MediaRequirementsData
+    {
+        return null;
+    }
 }

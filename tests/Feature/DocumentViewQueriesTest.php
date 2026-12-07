@@ -25,6 +25,7 @@ use Studeo\Content\Data\CtaBlockData;
 use Studeo\Content\Data\EmbedBlockData;
 use Studeo\Content\Data\ImageBlockData;
 use Studeo\Content\Data\ListBlockData;
+use Studeo\Content\Data\MediaRequirementsData;
 use Studeo\Content\Data\ResolvedMediaData;
 use Studeo\Content\Data\StartDraftInput;
 use Studeo\Content\Data\StoredMediaData;
@@ -169,6 +170,11 @@ it('hydrates published DocumentView with bounded queries, typed blocks, nested l
         }
 
         public function delete(string $mediaRef, ?string $preset = null): void {}
+
+        public function requirements(?string $preset = null): ?MediaRequirementsData
+        {
+            return null;
+        }
     };
     app()->instance(ContentMediaResolver::class, $mediaFake);
 

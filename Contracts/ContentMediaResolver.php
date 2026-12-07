@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Studeo\Content\Contracts;
 
 use SplFileInfo;
+use Studeo\Content\Data\MediaRequirementsData;
 use Studeo\Content\Data\ResolvedMediaData;
 use Studeo\Content\Data\StoredMediaData;
 
@@ -23,4 +24,6 @@ interface ContentMediaResolver
     public function store(string|SplFileInfo $source, ?string $preset = null): StoredMediaData;
 
     public function delete(string $mediaRef, ?string $preset = null): void;
+
+    public function requirements(?string $preset = null): ?MediaRequirementsData;
 }

@@ -8,6 +8,7 @@ use InvalidArgumentException;
 use RuntimeException;
 use SplFileInfo;
 use Studeo\Content\Contracts\ContentMediaResolver;
+use Studeo\Content\Data\MediaRequirementsData;
 use Studeo\Content\Data\ResolvedMediaData;
 use Studeo\Content\Data\StoredMediaData;
 use Studeo\Content\Exceptions\ContentMediaException;
@@ -19,6 +20,7 @@ final class StudeoImagesMediaResolver implements ContentMediaResolver
 {
     public function __construct(
         private readonly Images $images,
+        private readonly StudeoImagesPresetRequirements $presetRequirements,
     ) {}
 
     public function resolve(string $mediaRef, ?string $preset = null): ?ResolvedMediaData
@@ -78,6 +80,11 @@ final class StudeoImagesMediaResolver implements ContentMediaResolver
         } catch (InvalidArgumentException|RuntimeException) {
             // Post-commit media cleanup is intentionally idempotent for stale or invalid references.
         }
+    }
+
+    public function requirements(?string $preset = null): ?MediaRequirementsData
+    {
+        return $this->presetRequirements->forPreset($this->resolvePreset($preset));
     }
 
     /**

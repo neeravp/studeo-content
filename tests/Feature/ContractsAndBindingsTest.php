@@ -16,6 +16,7 @@ use Studeo\Content\Contracts\ContentMediaResolver;
 use Studeo\Content\Contracts\ContentSanitizer;
 use Studeo\Content\Contracts\ContentTextRenderer;
 use Studeo\Content\Contracts\EmbedResolver;
+use Studeo\Content\Data\MediaRequirementsData;
 use Studeo\Content\Data\ResolvedMediaData;
 use Studeo\Content\Data\StoredMediaData;
 use Studeo\Content\Enums\ContentAbility;
@@ -84,8 +85,8 @@ it('resolves scalar actor IDs safely in DefaultContentActorResolver', function (
     expect($resolver->resolveActorId())->toBe('42');
 });
 
-it('defines ResolvedMediaData and StoredMediaData extending OutputData with snake_case serialization', function (): void {
-    foreach ([ResolvedMediaData::class, StoredMediaData::class] as $dtoClass) {
+it('defines MediaRequirementsData, ResolvedMediaData, and StoredMediaData extending OutputData with snake_case serialization', function (): void {
+    foreach ([MediaRequirementsData::class, ResolvedMediaData::class, StoredMediaData::class] as $dtoClass) {
         $reflection = new ReflectionClass($dtoClass);
 
         expect($reflection->isFinal())->toBeTrue()
@@ -93,6 +94,11 @@ it('defines ResolvedMediaData and StoredMediaData extending OutputData with snak
             ->and($reflection->isSubclassOf(OutputData::class))->toBeTrue()
             ->and($reflection->hasMethod('rules'))->toBeFalse();
     }
+
+    $requirements = new MediaRequirementsData(
+        maxBytes: 5_242_880,
+        accept: ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
+    );
 
     $resolved = new ResolvedMediaData(
         mediaRef: 'images/01abcdef',
@@ -114,7 +120,13 @@ it('defines ResolvedMediaData and StoredMediaData extending OutputData with snak
         mimeType: 'image/webp',
     );
 
-    expect($resolved)->toBeInstanceOf(Arrayable::class)
+    expect($requirements)->toBeInstanceOf(Arrayable::class)
+        ->and($requirements->toArray())->toBe([
+            'max_bytes' => 5_242_880,
+            'accept' => ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
+        ])
+        ->and($requirements->jsonSerialize())->toBe($requirements->toArray())
+        ->and($resolved)->toBeInstanceOf(Arrayable::class)
         ->and($resolved->toArray())->toBe([
             'media_ref' => 'images/01abcdef',
             'preset' => 'image',

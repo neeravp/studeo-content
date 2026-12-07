@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Studeo\Content\Contracts\ContentMediaResolver;
+use Studeo\Content\Data\MediaRequirementsData;
 use Studeo\Content\Data\ResolvedMediaData;
 use Studeo\Content\Data\StoredMediaData;
 use Studeo\Content\Exceptions\ContentMediaException;
@@ -36,7 +37,9 @@ it('provides NullContentMediaResolver as an inert adapter rejecting uploads', fu
 
     expect($resolver)->toBeInstanceOf(ContentMediaResolver::class)
         ->and($resolver->resolve('images/abc'))->toBeNull()
-        ->and($resolver->resolveMany([['media_ref' => 'images/abc', 'preset' => 'image']]))->toBe([]);
+        ->and($resolver->resolveMany([['media_ref' => 'images/abc', 'preset' => 'image']]))->toBe([])
+        ->and($resolver->requirements())->toBeNull()
+        ->and($resolver->requirements('avatar'))->toBeNull();
 
     $resolver->delete('images/abc');
 
@@ -112,6 +115,44 @@ it('stores, resolves in batch, deletes, and maps failures cleanly in StudeoImage
 
     config()->set('content.media.uploads_enabled', false);
     expect(fn () => $resolver->store(cycle2TestPngBytes()))->toThrow(ContentMediaException::class, 'disabled');
+});
+
+it('resolves per-preset media upload requirements from studeo/images configuration', function (): void {
+    $resolver = app(StudeoImagesMediaResolver::class);
+    $contract = app(ContentMediaResolver::class);
+    $expectedDefaultAccept = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+
+    $defaultRequirements = $resolver->requirements();
+    $blankPresetRequirements = $resolver->requirements('   ');
+    $avatarRequirements = $contract->requirements('avatar');
+    $bannerRequirements = $resolver->requirements('banner');
+
+    expect($defaultRequirements)->toBeInstanceOf(MediaRequirementsData::class)
+        ->and($defaultRequirements?->maxBytes)->toBe(10 * 1024 * 1024)
+        ->and($defaultRequirements?->accept)->toBe($expectedDefaultAccept)
+        ->and($blankPresetRequirements?->toArray())->toBe($defaultRequirements?->toArray())
+        ->and($avatarRequirements?->maxBytes)->toBe(5 * 1024 * 1024)
+        ->and($avatarRequirements?->accept)->toBe($expectedDefaultAccept)
+        ->and($bannerRequirements?->maxBytes)->toBe(20 * 1024 * 1024)
+        ->and($bannerRequirements?->accept)->toBe($expectedDefaultAccept)
+        ->and($resolver->requirements('unknown-preset'))->toBeNull();
+
+    config()->set('content.media.default_preset', 'banner');
+    $overriddenDefault = $resolver->requirements();
+    expect($overriddenDefault?->maxBytes)->toBe(20 * 1024 * 1024)
+        ->and($overriddenDefault?->accept)->toBe($expectedDefaultAccept);
+
+    config()->set('images.presets.editorial', [
+        'ratio' => null,
+        'widths' => [640],
+        'quality' => 80,
+        'max_bytes' => 2 * 1024 * 1024,
+        'accept' => ['JPG', 'jpeg', ' png ', 'image/webp', '', 'bmp'],
+    ]);
+
+    $editorial = $resolver->requirements('editorial');
+    expect($editorial?->maxBytes)->toBe(2 * 1024 * 1024)
+        ->and($editorial?->accept)->toBe(['image/jpeg', 'image/png', 'image/webp', 'image/bmp']);
 });
 
 it('snapshots media references safely and enforces cross-state reference cleanup post-commit', function (): void {
@@ -232,6 +273,11 @@ it('snapshots media references safely and enforces cross-state reference cleanup
         {
             $this->deletedRefs[] = ['media_ref' => $mediaRef, 'preset' => $preset];
             $this->inner->delete($mediaRef, $preset);
+        }
+
+        public function requirements(?string $preset = null): ?MediaRequirementsData
+        {
+            return $this->inner->requirements($preset);
         }
     };
 

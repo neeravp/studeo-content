@@ -54,7 +54,7 @@ Each `ListItem` stores `position`, an optional self-referencing `parent_id` belo
 
 ### Images
 
-`ImageBlock` stores an optional opaque `media_ref` string (nullable for unpopulated blueprint starter slots) and optional `media_preset` resolved through `ContentMediaResolver` into `ResolvedMediaData`, keeping technical file metadata separate from editorial fields: optional `title`, `alt_text`, optional `caption`, optional `link_url`, optional `focal_x` and `focal_y` focal percentage coordinates (`0.00`–`100.00`), optional opaque `frame` preset, and a `lightbox` boolean.
+`ImageBlock` stores an optional opaque `media_ref` string (nullable for unpopulated blueprint starter slots) and optional `media_preset` resolved through `ContentMediaResolver` into `ResolvedMediaData`, keeping technical file metadata separate from editorial fields: optional `title`, `alt_text`, optional `caption`, optional `link_url`, optional `focal_x` and `focal_y` focal percentage coordinates (`0.00`–`100.00`), optional opaque `frame` preset, and a `lightbox` boolean. `ContentMediaResolver::requirements(?string $preset = null)` returns `MediaRequirementsData` (`max_bytes` and accepted MIME types) for the resolved preset, or `null` when the preset is unknown or unavailable.
 
 Replacing a `media_ref` or deleting an `ImageBlock` dispatches media cleanup notification post-commit via `DB::afterCommit()` only after ensuring the transaction committed and verifying that no remaining `ImageBlock` in either `draft` or `published` still references the asset.
 
